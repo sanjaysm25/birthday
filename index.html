@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Manya MR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="stars" id="stars"></div>
+    <canvas id="cursorCanvas"></canvas>
+    <div class="blobs" aria-hidden="true">
+        <div class="blob blob-a"></div>
+        <div class="blob blob-b"></div>
+        <div class="blob blob-c"></div>
+    </div>
+
+    <!-- Quiz Wrapper -->
+    <div id="quizContainer" class="quiz-container">
+        <div class="quiz-topbar" aria-hidden="true">
+            <div class="progress-hearts" id="progressHearts">
+                <span class="pheart active">💗</span>
+                <span class="pheart">💗</span>
+                <span class="pheart">💗</span>
+                <span class="pheart">💗</span>
+            </div>
+            <div class="tiny-note">A tiny quiz before your surprise…</div>
+        </div>
+        <!-- Question 1 -->
+        <div class="question-slide active" id="q1">
+            <h2>I know you're a little upset with me right now... 🥺🧸<br>Will you please forgive me, Muddu?</h2>
+            <div class="options" style="flex-direction: row; justify-content: center; gap: 20px;">
+                <button class="quiz-btn" onclick="nextQuestion(1, this)">Yes, I forgive you! 💕</button>
+                <button class="quiz-btn runaway" onmouseover="runAway(this)">No 😠</button>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-slide" id="q2">
+            <h2>Question 1: What is my absolute favorite name to call you?</h2>
+            <div class="options">
+                <button class="quiz-btn" onclick="wrongAnswer(this)">Manya</button>
+                <button class="quiz-btn" onclick="nextQuestion(2, this)">Muddu 💖</button>
+                <button class="quiz-btn" onclick="wrongAnswer(this)">Baby</button>
+            </div>
+        </div>
+
+        <!-- Question 3 (Love) -->
+        <div class="question-slide" id="q3">
+            <h2>Question 2: Do you love me? 🥺🧸</h2>
+            <div class="options" style="flex-direction: row; justify-content: center; gap: 20px;">
+                <button class="quiz-btn" onclick="nextQuestion(3, this)">Yes, forever! ♥</button>
+                <button class="quiz-btn runaway" onmouseover="runAway(this)">No</button>
+            </div>
+        </div>
+
+        <!-- Question 4 (Transition) -->
+        <div class="question-slide" id="q4">
+            <h2>You know what's special today?<br>Ready for your surprise? ✨</h2>
+            <div class="options">
+                <button class="quiz-btn" onclick="nextQuestion(4, this)">Yes, show me! 🎁</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- The expanded background that the surprise uses -->
+    <div class="orb-expansion" id="orbExpansion"></div>
+
+    <div class="celebration-content" id="content">
+        <div class="glass-card">
+            <h1 class="neon-glow">
+                <span class="crown" aria-hidden="true">👑</span>
+                Happy Birthday, <br><span>Manya MR!</span>
+            </h1>
+            <div class="text-body">
+                <p>My dearest Muddu,</p>
+                <p>We met on Snapchat and even without seeing your pictures at first, you completely engraved your
+                    beautiful soul deeply into my heart. I am so incredibly happy to have you in my life.</p>
+                <p>Every single moment spent with you is a treasure. May your birthday be as magical and sparkling as
+                    the joy you've brought to my world.</p>
+                <p>May this year bring you peace, laughter, and everything your heart has been wishing for.</p>
+                <p class="sig">Forever yours ♥</p>
+            </div>
+            <div class="actions">
+                <button class="action-btn" id="replayBtn" type="button">Replay Surprise ✨</button>
+                <button class="action-btn secondary" id="copyBtn" type="button">Copy Message 💌</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="princess-certificate hidden" id="certificate" role="dialog" aria-modal="true" aria-label="Princess certificate">
+        <div class="certificate-card">
+            <div class="certificate-badge" aria-hidden="true">👑</div>
+            <h2 class="certificate-title">Official Princess Certificate</h2>
+            <p class="certificate-line">This certifies that</p>
+            <div class="certificate-name">Manya MR</div>
+            <p class="certificate-line">is hereby crowned as the</p>
+            <div class="certificate-rank">Cutest Princess of the Day</div>
+            <p class="certificate-small">May your day sparkle with love, magic, and sweet surprises.</p>
+            <div class="certificate-actions">
+                <button class="action-btn" id="closeCertificateBtn" type="button">Aww okay 💖</button>
+                <button class="action-btn secondary" id="replayCertificateBtn" type="button">More Sparkles ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
